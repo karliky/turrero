@@ -157,8 +157,8 @@ export default async function TurraPage({ params }: Params) {
         </header>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mt-8">
-          <div className="lg:col-span-8">
-            <article className="max-w-[62ch]">
+          <div className="min-w-0 lg:col-span-8">
+            <article className="min-w-0 max-w-[62ch]">
               <div className="space-y-6">
                 {thread.tweets.map((tweet) => (
                   <TweetContent key={tweet.id} tweet={tweet} terms={termsByTweet.get(tweet.id) ?? []} />

@@ -6,7 +6,8 @@ import { LazyImage } from "./LazyImage";
 import type { Link, Media, Quote, Tweet } from "@/lib/types";
 import { tweetUrl } from "@/lib/site";
 
-const linkClassName = "text-whiskey-700 hover:text-whiskey-900 underline decoration-whiskey-300 transition-colors";
+const linkClassName =
+  "text-whiskey-700 hover:text-whiskey-900 underline decoration-whiskey-300 transition-colors [overflow-wrap:anywhere]";
 
 /** A glossary term found in this tweet (see lib/glossary-links.ts). */
 export interface TermLink {
@@ -93,12 +94,12 @@ function LinkCard({ link }: { link: Link }) {
     link.description && (!link.title || normalize(link.description) !== normalize(link.title)) ? link.description : null;
 
   return (
-    <div className="flex justify-center mt-4">
+    <div className="mt-4 flex min-w-0 justify-center">
       <a
         href={link.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="overflow-hidden rounded-lg border border-whiskey-200 hover:border-whiskey-300 transition-colors inline-block max-w-[400px]"
+        className="inline-block w-full max-w-[400px] min-w-0 overflow-hidden rounded-lg border border-whiskey-200 transition-colors hover:border-whiskey-300"
       >
         {link.imageUrl && (
           <LazyImage
@@ -112,8 +113,8 @@ function LinkCard({ link }: { link: Link }) {
         )}
         <div className="p-4">
           <p className="text-xs text-whiskey-700 mb-1">{link.domain}</p>
-          <h3 className="font-medium text-whiskey-900 text-sm">{headline}</h3>
-          {description && <p className="mt-1 text-xs text-whiskey-700">{description}</p>}
+          <h3 className="text-sm font-medium text-whiskey-900 [overflow-wrap:anywhere]">{headline}</h3>
+          {description && <p className="mt-1 text-xs text-whiskey-700 [overflow-wrap:anywhere]">{description}</p>}
         </div>
       </a>
     </div>
@@ -130,13 +131,13 @@ function QuoteCard({ quote }: { quote: Quote }) {
   const author = [quote.authorName, quote.authorHandle && `@${quote.authorHandle}`].filter(Boolean).join(' ');
 
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="block mt-4">
-      <div className="p-4 border border-whiskey-200 rounded-lg hover:border-whiskey-300 transition-colors">
+    <a href={href} target="_blank" rel="noopener noreferrer" className="mt-4 block min-w-0 max-w-full">
+      <div className="min-w-0 rounded-lg border border-whiskey-200 p-4 transition-colors hover:border-whiskey-300">
         <div className="flex items-center gap-2 mb-2">
           <FaTwitter className="text-whiskey-700" />
           <span className="text-sm font-medium text-whiskey-900">{author}</span>
         </div>
-        <p className="text-whiskey-800 whitespace-pre-line">{quote.text}</p>
+        <p className="whitespace-pre-line text-whiskey-800 [overflow-wrap:anywhere]">{quote.text}</p>
         {quote.media.map((media, index) => (
           <div key={index} className="mt-3 overflow-hidden rounded-lg bg-whiskey-100">
             <MediaItem media={media} />
@@ -149,8 +150,8 @@ function QuoteCard({ quote }: { quote: Quote }) {
 
 export function TweetContent({ tweet, terms = [] }: { tweet: Tweet; terms?: TermLink[] }) {
   return (
-    <div id={tweet.id} className="group scroll-mt-6">
-      <p className="text-lg leading-relaxed text-whiskey-800">
+    <div id={tweet.id} className="group min-w-0 max-w-full scroll-mt-6">
+      <p className="text-lg leading-relaxed text-whiskey-800 [overflow-wrap:anywhere]">
         {renderText(tweet.text, terms)}
         <CopyTweetLink tweetId={tweet.id} />
       </p>
