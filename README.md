@@ -83,6 +83,7 @@ Todo es reproducible y está versionado:
   - dos clasificaciones independientes y sus desacuerdos resueltos.
 
   Los scripts `scripts/categorize-*.ts` generan la migración. Las URLs de categorías retiradas redirigen con 301 (`LEGACY_CATEGORY_URLS` en `lib/site.ts`).
+  `turra:add` (con enriquecimiento) y `turra:enrich` sincronizan también los libros nuevos con `books-assignments.json`. Las categorías revisadas se conservan; una discrepancia o clasificación vacía detiene el comando para revisión. Si se importa mediante otro procedimiento, ejecutar `npm run books:sync-assignments` después del enriquecimiento y antes de `npm run check`. Este comando incorpora las categorías existentes en la base, no inventa categorías ni sustituye la revisión editorial.
 - **Glosario**, en `data/glossary/glossary.json`. Para cambiarlo, edita ese fichero, ejecuta `npx tsx scripts/glossary-migration.ts NNNN_nombre` y después `npm run db:migrate`. Los tests comprueban que las citas sean literales.
 - **Guía de lectura y pilares**, en `app/empieza-aqui/guia.ts`, también con citas literales comprobadas por tests.
 

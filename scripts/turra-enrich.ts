@@ -4,6 +4,7 @@ import { createFileCache } from '../lib/cache';
 import { openDb } from '../lib/db';
 import { loadEnv, requireEnv } from '../lib/env';
 import { enrichTurra } from '../lib/ingest';
+import { syncBookAssignments } from '../lib/book-assignments';
 
 loadEnv();
 const threadId = process.argv[2];
@@ -17,6 +18,7 @@ const db = openDb();
 try {
   const cache = createFileCache(undefined, { refresh: process.argv.includes('--refresh') });
   await enrichTurra(db, threadId, createOpenAiEnricher({ cache }));
+  syncBookAssignments(db);
   console.log(`Enriched turra ${threadId}`);
 } catch (error) {
   console.error((error as Error).message);

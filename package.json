@@ -22,7 +22,8 @@
     "turra:export-obsidian": "tsx scripts/turra-export-obsidian.ts",
     "turra:discover": "tsx scripts/turra-discover.ts",
     "ebook": "tsx scripts/build-ebook.ts",
-    "books:metadata": "tsx scripts/books-metadata.ts"
+    "books:metadata": "tsx scripts/books-metadata.ts",
+    "books:sync-assignments": "tsx scripts/books-sync-assignments.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

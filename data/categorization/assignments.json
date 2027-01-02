@@ -1484,5 +1484,21 @@
     "secondary": [
       "sistemas-complejos"
     ]
+  },
+  {
+    "id": "2134187929836609726",
+    "primary": "ia-y-tecnologia",
+    "secondary": [
+      "organizaciones-e-incentivos",
+      "estrategia"
+    ]
+  },
+  {
+    "id": "2136746916931117307",
+    "primary": "metodo-cps",
+    "secondary": [
+      "educacion-y-altas-capacidades",
+      "ia-y-tecnologia"
+    ]
   }
 ]
